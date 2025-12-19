@@ -1,0 +1,101 @@
+[gd_scene load_steps=15 format=3 uid="uid://68clk7ukh8xj"]
+
+[ext_resource type="Script" path="res://scripts/moving_bullet.gd" id="1_cvef8"]
+[ext_resource type="Texture2D" uid="uid://sj36up0joxdg" path="res://assets/sprites/Test/Boom_Char.png" id="1_xtepd"]
+[ext_resource type="Texture2D" uid="uid://b23al86sjukyo" path="res://assets/sprites/Test/Moving_Eyes.png" id="2_ge8pv"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="3_2ubhe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3fbh"]
+atlas = ExtResource("1_xtepd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sfxo"]
+atlas = ExtResource("1_xtepd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emhw3"]
+atlas = ExtResource("2_ge8pv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idiw0"]
+atlas = ExtResource("2_ge8pv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cttpw"]
+atlas = ExtResource("2_ge8pv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2juv7"]
+atlas = ExtResource("2_ge8pv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_erk4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3fbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6sfxo")
+}],
+"loop": true,
+"name": &"angry_eye",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emhw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idiw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cttpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2juv7")
+}],
+"loop": true,
+"name": &"search_eye",
+"speed": 1.3
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0oe2i"]
+radius = 7.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cwiju"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_egyhv"]
+radius = 8.0
+
+[node name="Moving_Bullet" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 16
+collision_mask = 18
+motion_mode = 1
+script = ExtResource("1_cvef8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_erk4r")
+animation = &"search_eye"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0oe2i")
+
+[node name="Check_Range" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Check_Range"]
+shape = SubResource("CircleShape2D_cwiju")
+
+[node name="Killzone" parent="." instance=ExtResource("3_2ubhe")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("CircleShape2D_egyhv")
+
+[connection signal="body_entered" from="Check_Range" to="." method="_on_check_range_body_entered"]
+[connection signal="body_exited" from="Check_Range" to="." method="_on_check_range_body_exited"]

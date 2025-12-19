@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=3 uid="uid://sb0ummoybas5"]
+
+[ext_resource type="Texture2D" uid="uid://bfejffv7smq2v" path="res://assets/sprites/Vulture.png" id="1_rxgn3"]
+[ext_resource type="Script" path="res://scripts/vulture.gd" id="1_xqi40"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="2_kie8w"]
+
+[sub_resource type="Animation" id="Animation_377tq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Killzone/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [PackedVector2Array(21, 3, 21, 5, 16, 7, 16, 10, 21, 12, 21, 15, 17, 15, 18, 22, 12, 22, 0, 16, -4, 10, -4, 6, -9, 7, -14, 11, -16, 6, -9, 1, -4, 0, -1, -3)]
+}
+
+[sub_resource type="Animation" id="Animation_183kc"]
+resource_name = "move"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Killzone/CollisionPolygon2D:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(21, 3, 21, 5, 16, 7, 16, 10, 21, 12, 21, 15, 17, 15, 18, 22, 12, 22, 0, 16, -4, 10, -4, 6, -9, 7, -14, 11, -16, 6, -9, 1, -4, 0, -1, -3), PackedVector2Array(21, 6, 21, 8, 18, 9, 18, 11, 21, 12, 21, 15, 21, 18, 15, 18, 6, 15, -1, 13, -4, 9, -15, 15, -14, 12, -16, 12, -16, 10, -9, 5, 0, 0, 9, 2), PackedVector2Array(23, -7, 22, 0, 17, 6, 23, 8, 23, 10, 18, 12, 18, 15, 23, 17, 23, 20, 17, 20, 4, 15, -3, 11, -14, 11, -14, 9, -9, 5, -1, 5, -1, 3, 7, -5), PackedVector2Array(9, -1, 19, -4, 21, -2, 21, 3, 22, 3, 23, 10, 22, 17, 21, 17, 21, 20, 12, 20, 5, 18, -4, 6, -15, 6, -15, 4, -10, 0, -4, 0, -3, -3, 6, -3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_27ch8"]
+_data = {
+"RESET": SubResource("Animation_377tq"),
+"move": SubResource("Animation_183kc")
+}
+
+[node name="Vulture" type="CharacterBody2D"]
+z_index = 2
+script = ExtResource("1_xqi40")
+SPEED = 70.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_rxgn3")
+hframes = 4
+
+[node name="Killzone" parent="." instance=ExtResource("2_kie8w")]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Killzone"]
+polygon = PackedVector2Array(21, 3, 21, 5, 16, 7, 16, 10, 21, 12, 21, 15, 17, 15, 18, 22, 12, 22, 0, 16, -4, 10, -4, 6, -9, 7, -14, 11, -16, 6, -9, 1, -4, 0, -1, -3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_27ch8")
+}
+autoplay = "move"
+
+[node name="RayCastRD" type="RayCast2D" parent="."]
+position = Vector2(17, 0)
+target_position = Vector2(0, 70)
+collision_mask = 4
+
+[node name="RayCastLD" type="RayCast2D" parent="."]
+position = Vector2(-17, 0)
+target_position = Vector2(0, 70)
+collision_mask = 4

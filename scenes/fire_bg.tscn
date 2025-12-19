@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpqmn1l3fv4ls"]
+
+[ext_resource type="Texture2D" uid="uid://dos60iw5myi1h" path="res://assets/sprites/Test/Fire_Anim.png" id="1_v3yfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v2tb"]
+atlas = ExtResource("1_v3yfq")
+region = Rect2(96, 0, 32, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yfkj"]
+atlas = ExtResource("1_v3yfq")
+region = Rect2(64, 0, 32, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tohpd"]
+atlas = ExtResource("1_v3yfq")
+region = Rect2(32, 0, 32, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwp4a"]
+atlas = ExtResource("1_v3yfq")
+region = Rect2(0, 0, 32, 51)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8yb06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v2tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yfkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tohpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwp4a")
+}],
+"loop": true,
+"name": &"fire_move",
+"speed": 7.5
+}]
+
+[node name="Fire_BG" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8yb06")
+animation = &"fire_move"
+autoplay = "fire_move"
+frame = 1
+frame_progress = 0.565289

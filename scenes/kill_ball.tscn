@@ -1,0 +1,94 @@
+[gd_scene load_steps=11 format=3 uid="uid://cw5hnb2vh6c2k"]
+
+[ext_resource type="Script" path="res://scripts/kill_ball.gd" id="1_mlr52"]
+[ext_resource type="Texture2D" uid="uid://c8hxi6kmwvd74" path="res://assets/sprites/Test/Kill_Ball_Anim.png" id="1_y8gjx"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="2_h0irb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcc78"]
+atlas = ExtResource("1_y8gjx")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghtj5"]
+atlas = ExtResource("1_y8gjx")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdqlx"]
+atlas = ExtResource("1_y8gjx")
+region = Rect2(161, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8ckd"]
+atlas = ExtResource("1_y8gjx")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gpx2"]
+atlas = ExtResource("1_y8gjx")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t2hyk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcc78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcc78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghtj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdqlx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8ckd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gpx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcc78")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l3qj3"]
+radius = 11.0
+
+[node name="Kill_Ball" type="CharacterBody2D"]
+script = ExtResource("1_mlr52")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_t2hyk")
+autoplay = "default"
+frame = 4
+frame_progress = 0.202513
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_l3qj3")
+
+[node name="Killzone" parent="." instance=ExtResource("2_h0irb")]
+
+[node name="First_Line1" type="CollisionPolygon2D" parent="Killzone"]
+visible = false
+polygon = PackedVector2Array(-16, 17, -14, 17, 11, -8, 15, -14, 15, -16, 13, -16, 11, -14, 8, -12, -12, 9, -16, 15)
+disabled = true
+
+[node name="First_Line2" type="CollisionPolygon2D" parent="Killzone"]
+visible = false
+polygon = PackedVector2Array(15, 17, 15, 15, 10, 7, -6, -9, -14, -16, -16, -16, -16, -14, -10, -6, 7, 11, 13, 17)
+disabled = true
+
+[node name="Second_Line1" type="CollisionPolygon2D" parent="Killzone"]
+visible = false
+scale = Vector2(1.25, 1.2)
+polygon = PackedVector2Array(17.6, -19.1667, 17.6, -17.5, 12.8, -10, 8, -4.16667, -6.4, 10.8333, -8, 11.6667, -16, 20, -17.6, 20, -17.6, 18.3333, -14.4, 13.3333, -8.8, 5, 6.4, -10.8333, 8.8, -12.5, 16, -19.1667)
+disabled = true
+
+[node name="Second_Line2" type="CollisionPolygon2D" parent="Killzone"]
+visible = false
+scale = Vector2(1.25, 1.2)
+polygon = PackedVector2Array(17.6, 20, 17.6, 18.3333, 12, 9.16667, 8.8, 5, -6.4, -10.8333, -8, -11.6667, -12.8, -16.6667, -14.4, -17.5, -16.8, -20, -18.4, -20, -18.4, -18.3333, -16.8, -15.8333, -12, -10, -9.6, -5.83333, 6.4, 10.8333, 8, 11.6667, 16, 20)
+disabled = true

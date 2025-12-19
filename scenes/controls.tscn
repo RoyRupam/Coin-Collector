@@ -1,0 +1,139 @@
+[gd_scene load_steps=10 format=3 uid="uid://bsv60saxo6hie"]
+
+[ext_resource type="Script" path="res://scripts/transition.gd" id="1_5tgjl"]
+[ext_resource type="Texture2D" uid="uid://c27ddini85fe8" path="res://assets/sprites/Test/Main_menu.png" id="2_m76i4"]
+[ext_resource type="Texture2D" uid="uid://d3kvd5ujo3hkg" path="res://assets/themes/GUI.png" id="3_58xir"]
+[ext_resource type="Texture2D" uid="uid://deno8rtl2lxn0" path="res://assets/themes/Buttons2.png" id="4_ffr8p"]
+[ext_resource type="PackedScene" uid="uid://b21et3fjs1h4t" path="res://scenes/fade_transition.tscn" id="5_sdnm0"]
+[ext_resource type="FontFile" uid="uid://dblyirbn4vhxf" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="6_2e1fr"]
+[ext_resource type="FontFile" uid="uid://ka17ohaasem2" path="res://assets/fonts/PixelOperator8.ttf" id="7_c2127"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t263l"]
+texture = ExtResource("4_ffr8p")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_fqnnl"]
+Button/styles/focus = SubResource("StyleBoxTexture_t263l")
+Button/styles/hover = SubResource("StyleBoxTexture_t263l")
+Button/styles/normal = SubResource("StyleBoxTexture_t263l")
+Button/styles/pressed = SubResource("StyleBoxTexture_t263l")
+
+[node name="Controls" type="Node2D"]
+script = ExtResource("1_5tgjl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -36.1096)
+scale = Vector2(0.306, 0.362)
+texture = ExtResource("2_m76i4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -40)
+zoom = Vector2(2.5, 2.5)
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, -40)
+scale = Vector2(5, 7.5)
+texture = ExtResource("3_58xir")
+region_enabled = true
+region_rect = Rect2(0, 96, 48, 32)
+
+[node name="Button" type="Button" parent="."]
+offset_left = -207.0
+offset_top = -152.0
+offset_right = -178.0
+offset_bottom = -123.0
+theme = SubResource("Theme_fqnnl")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -62.0
+offset_top = -154.0
+offset_right = 60.0
+offset_bottom = -128.0
+theme_override_fonts/font = ExtResource("6_2e1fr")
+theme_override_font_sizes/font_size = 16
+text = "Controls
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label1" type="Label" parent="."]
+offset_left = -89.0
+offset_top = -106.0
+offset_right = 88.0
+offset_bottom = -87.0
+theme_override_fonts/font = ExtResource("7_c2127")
+theme_override_font_sizes/font_size = 8
+text = "1)LEFT ARROW KEY / A -
+    TO MOVE LEFT
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -74.0
+offset_right = 89.0
+offset_bottom = -54.0
+theme_override_fonts/font = ExtResource("7_c2127")
+theme_override_font_sizes/font_size = 8
+text = "2)RIGHT ARROW KEY / D -
+    TO MOVE RIGHT"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label3" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -41.0
+offset_right = 89.0
+offset_bottom = -22.0
+theme_override_fonts/font = ExtResource("7_c2127")
+theme_override_font_sizes/font_size = 8
+text = "3)UP ARROW KEY / W / SPACE -
+    TO JUMP
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label4" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -9.0
+offset_right = 89.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("7_c2127")
+theme_override_font_sizes/font_size = 8
+text = "4)DOWN ARROW KEY / S - 
+    TO GO DOWN THE PLATFORM
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label5" type="Label" parent="."]
+offset_left = -88.0
+offset_top = 23.0
+offset_right = 89.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("7_c2127")
+theme_override_font_sizes/font_size = 8
+text = "5)ESC - TO OPEN PAUSE MENU
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Transition_in" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition_in" instance=ExtResource("5_sdnm0")]
+visible = false
+
+[node name="Transition_out" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition_out" instance=ExtResource("5_sdnm0")]
+visible = false
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="animation_finished" from="Transition_in/Fade_transition/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Transition_out/Fade_transition/AnimationPlayer" to="." method="_on_animation2_player_animation_finished"]
+
+[editable path="Transition_in/Fade_transition"]
+[editable path="Transition_out/Fade_transition"]

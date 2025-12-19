@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://4t1lyt3h0vpq"]
+
+[ext_resource type="Texture2D" uid="uid://4mck0mrh356o" path="res://assets/sprites/Test/Pixel Art_Castle_Level_2_v3.png" id="1_3y3d3"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="2_ibd0l"]
+
+[node name="Two_spikes" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3y3d3")
+region_enabled = true
+region_rect = Rect2(96, 240, 16, 16)
+
+[node name="Killzone" parent="." instance=ExtResource("2_ibd0l")]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Killzone"]
+polygon = PackedVector2Array(7, 8, 4, -4, 3, -4, 0, 3, 0, 8, -2, -3, -3, -4, -4, -4, -8, 8)

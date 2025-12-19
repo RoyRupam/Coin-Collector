@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://c727w6i57c5ym"]
+
+[ext_resource type="Texture2D" uid="uid://4mck0mrh356o" path="res://assets/sprites/Test/Pixel Art_Castle_Level_2_v3.png" id="1_db38y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jksaj"]
+size = Vector2(32, 5)
+
+[node name="Castle_Platform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-8, 0)
+texture = ExtResource("1_db38y")
+region_enabled = true
+region_rect = Rect2(48, 54, 16, 5)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(8, 0)
+texture = ExtResource("1_db38y")
+region_enabled = true
+region_rect = Rect2(80, 54, 16, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jksaj")
+one_way_collision = true

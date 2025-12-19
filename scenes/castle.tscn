@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3 uid="uid://cfa7feokob5xo"]
+
+[ext_resource type="Script" path="res://scripts/castle.gd" id="1_74rf2"]
+[ext_resource type="Texture2D" uid="uid://bisguwbswf3rc" path="res://assets/sprites/Open Castle Door/Castle2_001.png" id="2_gqlj7"]
+[ext_resource type="Texture2D" uid="uid://f01d7w6776gf" path="res://assets/sprites/Close Castle Door/Castle1_001.png" id="2_njidh"]
+[ext_resource type="Texture2D" uid="uid://sdoit4qneyoh" path="res://assets/sprites/Open Castle Door/Castle2_002.png" id="3_lpdoa"]
+[ext_resource type="Texture2D" uid="uid://lftnwrof1ifr" path="res://assets/sprites/Close Castle Door/Castle1_002.png" id="3_xa3tc"]
+[ext_resource type="Texture2D" uid="uid://c3tdpk5a1e2s7" path="res://assets/sprites/Close Castle Door/Castle1_003.png" id="4_h10pj"]
+[ext_resource type="Texture2D" uid="uid://dyogrilajvs1c" path="res://assets/sprites/Open Castle Door/Castle2_003.png" id="4_l7md1"]
+[ext_resource type="PackedScene" uid="uid://b21et3fjs1h4t" path="res://scenes/fade_transition.tscn" id="8_jad4e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yvbmy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_njidh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xa3tc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h10pj")
+}],
+"loop": true,
+"name": &"door_close",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gqlj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lpdoa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l7md1")
+}],
+"loop": true,
+"name": &"door_open",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jr231"]
+size = Vector2(26, 27)
+
+[node name="Castle" type="Area2D"]
+position = Vector2(0, -1)
+script = ExtResource("1_74rf2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_yvbmy")
+animation = &"door_close"
+autoplay = "door_close"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 57.5)
+shape = SubResource("RectangleShape2D_jr231")
+
+[node name="Transition" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition" instance=ExtResource("8_jad4e")]
+visible = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="Transition/Fade_transition/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+
+[editable path="Transition/Fade_transition"]

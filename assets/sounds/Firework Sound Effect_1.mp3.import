@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcbkdt43ka6ue"
+path="res://.godot/imported/Firework Sound Effect_1.mp3-2a5dc6f37203f258fc2d194548e81e0b.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Firework Sound Effect_1.mp3"
+dest_files=["res://.godot/imported/Firework Sound Effect_1.mp3-2a5dc6f37203f258fc2d194548e81e0b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=20.0
+bpm=0.0
+beat_count=0
+bar_beats=4

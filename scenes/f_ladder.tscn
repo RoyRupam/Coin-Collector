@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://df7gjt6kdbmbw"]
+
+[ext_resource type="Script" path="res://scripts/ladder.gd" id="1_5ki5m"]
+[ext_resource type="Texture2D" uid="uid://cliji2qcebmmh" path="res://assets/sprites/Ladders.png" id="1_mervo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qtri"]
+size = Vector2(14, 10)
+
+[node name="F_Ladder" type="Area2D"]
+script = ExtResource("1_5ki5m")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mervo")
+region_enabled = true
+region_rect = Rect2(1, 6, 14, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4qtri")

@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvl2gk1h2u6q5"]
+
+[ext_resource type="Script" path="res://scripts/game_over.gd" id="1_1spnt"]
+[ext_resource type="Texture2D" uid="uid://bfs7540sobw7m" path="res://assets/sprites/knight.png" id="1_djw8q"]
+[ext_resource type="Texture2D" uid="uid://c0gvcgujasu6y" path="res://assets/sprites/Test/desktop-wallpaper-plain-black-backgrounds-plain-background-thumbnail.jpg" id="2_56gbd"]
+[ext_resource type="FontFile" uid="uid://dblyirbn4vhxf" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_l2kpt"]
+[ext_resource type="FontFile" uid="uid://ka17ohaasem2" path="res://assets/fonts/PixelOperator8.ttf" id="3_l7qda"]
+[ext_resource type="Theme" uid="uid://c688tyop82xow" path="res://assets/themes/button_theme.tres" id="5_deim8"]
+[ext_resource type="AudioStream" uid="uid://btsll2os27oaf" path="res://assets/music/Death_Screen_bg.mp3" id="7_icyqa"]
+
+[node name="Game_Over" type="CanvasLayer"]
+script = ExtResource("1_1spnt")
+metadata/_edit_horizontal_guides_ = [940.0]
+
+[node name="BG" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(3.29143, 2.9589)
+texture = ExtResource("2_56gbd")
+
+[node name="Dead_Player" type="Sprite2D" parent="."]
+position = Vector2(569, 217)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("1_djw8q")
+region_enabled = true
+region_rect = Rect2(107, 240, 16, 12)
+
+[node name="Game_Over" type="Label" parent="."]
+offset_left = 367.0
+offset_top = 97.0
+offset_right = 781.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_l2kpt")
+theme_override_font_sizes/font_size = 48
+text = "Game Over"
+
+[node name="Restart" type="Button" parent="."]
+offset_left = 474.0
+offset_top = 288.0
+offset_right = 671.0
+offset_bottom = 354.0
+theme = ExtResource("5_deim8")
+theme_override_fonts/font = ExtResource("3_l7qda")
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="Main_Menu" type="Button" parent="."]
+offset_left = 469.0
+offset_top = 386.0
+offset_right = 675.0
+offset_bottom = 452.0
+theme = ExtResource("5_deim8")
+theme_override_fonts/font = ExtResource("3_l7qda")
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+
+[node name="Exit" type="Button" parent="."]
+offset_left = 474.0
+offset_top = 483.0
+offset_right = 671.0
+offset_bottom = 549.0
+theme = ExtResource("5_deim8")
+theme_override_fonts/font = ExtResource("3_l7qda")
+theme_override_font_sizes/font_size = 24
+text = "Exit
+"
+
+[node name="Game_Over_BG" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_icyqa")
+volume_db = -8.0
+autoplay = true
+
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Main_Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

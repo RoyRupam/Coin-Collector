@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8cgaidvc0ul5"]
+
+[ext_resource type="Texture2D" uid="uid://cemvfem5t2amv" path="res://assets/sprites/Test/leaves1.png" id="1_kk2oc"]
+[ext_resource type="Texture2D" uid="uid://dguxruled1jtq" path="res://assets/sprites/Test/leaves3.png" id="2_0ksef"]
+[ext_resource type="Texture2D" uid="uid://dvmivbx1rxhgw" path="res://assets/sprites/Test/leaves2.png" id="3_ml8ax"]
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_uh8jo"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iihw8"]
+particle_flag_disable_z = true
+spread = 100.0
+initial_velocity_min = 25.0
+initial_velocity_max = 50.0
+angular_velocity_min = 500.0
+angular_velocity_max = 500.0
+directional_velocity_min = 1.0
+directional_velocity_max = 200.0
+directional_velocity_curve = SubResource("CurveXYZTexture_uh8jo")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.1
+scale_max = 0.25
+
+[node name="Leaves" type="Node2D"]
+position = Vector2(175, 322)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_iihw8")
+texture = ExtResource("1_kk2oc")
+lifetime = 20.0
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+position = Vector2(0, -55)
+amount = 7
+process_material = SubResource("ParticleProcessMaterial_iihw8")
+texture = ExtResource("2_0ksef")
+lifetime = 20.0
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="."]
+position = Vector2(0, -28)
+amount = 6
+process_material = SubResource("ParticleProcessMaterial_iihw8")
+texture = ExtResource("3_ml8ax")
+lifetime = 20.0

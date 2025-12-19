@@ -1,0 +1,48 @@
+[gd_scene load_steps=10 format=3 uid="uid://cu2gexaa40ktv"]
+
+[ext_resource type="Texture2D" uid="uid://dfkrvvn8ojcju" path="res://assets/sprites/Test/Waterfall_Bottom_v2_1.png" id="1_pdn3q"]
+[ext_resource type="Texture2D" uid="uid://d0lhj05lpnlgs" path="res://assets/sprites/Test/Waterfall_Bottom_v2_2.png" id="2_ltmul"]
+[ext_resource type="Texture2D" uid="uid://5im7jn6v0b1m" path="res://assets/sprites/Test/Waterfall_Bottom_v2_3.png" id="3_7a74a"]
+[ext_resource type="Texture2D" uid="uid://dhnsqlluosblv" path="res://assets/sprites/Test/Waterfall_Bottom_v2_4.png" id="4_b2nfg"]
+[ext_resource type="Texture2D" uid="uid://dakflqb26odoh" path="res://assets/sprites/Test/Waterfall_Bottom_v2_5.png" id="5_ssxwa"]
+[ext_resource type="Texture2D" uid="uid://teu4jkle62ih" path="res://assets/sprites/Test/Waterfall_Bottom_v2_6.png" id="6_2645x"]
+[ext_resource type="Texture2D" uid="uid://b7lamgb4vpn78" path="res://assets/sprites/Test/Waterfall_Bottom_v2_7.png" id="7_hr55t"]
+[ext_resource type="Texture2D" uid="uid://ofmq5u3kr7xq" path="res://assets/sprites/Test/Waterfall_Bottom_v2_8.png" id="8_ilr32"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j36lq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pdn3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ltmul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7a74a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b2nfg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ssxwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2645x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hr55t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ilr32")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="Evening_Bubbles" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_j36lq")
+autoplay = "default"

@@ -1,0 +1,137 @@
+[gd_scene load_steps=8 format=3 uid="uid://cmrt74a8ew64h"]
+
+[ext_resource type="Texture2D" uid="uid://6tk2g7mifwdx" path="res://assets/sprites/Test/snake.png" id="1_bmyy1"]
+[ext_resource type="Script" path="res://scripts/snake.gd" id="1_yd8ck"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="2_tfc60"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8mih8"]
+radius = 2.0
+
+[sub_resource type="Animation" id="Animation_p1k62"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 1, 28, 15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Killzone/CollisionPolygon2D:polygon")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [PackedVector2Array(14, 0, 14, -2, 8, -5, 4, -5, 4, -4, 2, -4, 2, -5, 0, -6, -4, -6, -4, -11, -7, -15, -11, -15, -14, -11, -14, -8, -12, -8, -10, -10, -9, -8, -11, -5, -11, -2, -9, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pm5se"]
+resource_name = "snakes"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(1, 1, 28, 15), Rect2(32, 1, 30, 15), Rect2(63, 3, 32, 13), Rect2(96, 3, 30, 13)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 1), Vector2(0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Killzone/CollisionPolygon2D:polygon")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(14, 0, 14, -2, 8, -5, 0, -5, 0, -6, -4, -6, -4, -11, -7, -15, -11, -15, -14, -11, -14, -8, -12, -8, -10, -10, -9, -8, -11, -5, -11, -2, -9, 0), PackedVector2Array(15, -2, 12, -4, 8, -5, 3, -5, 0, -6, -3, -6, -4, -5, -6, -11, -9, -15, -13, -15, -15, -13, -15, -10, -13, -8, -11, -8, -11, -4, -8, 0, 15, 0), PackedVector2Array(16, -2, 13, -4, 8, -5, 0, -5, 0, -6, -2, -6, -6, -5, -6, -8, -7, -11, -9, -13, -13, -13, -16, -9, -16, -7, -14, -7, -12, -8, -12, -3, -10, 0, 16, 0), PackedVector2Array(15, -2, 11, -4, 3, -5, -5, -5, -5, -6, -6, -11, -8, -13, -12, -13, -14, -11, -15, -8, -15, -6, -13, -6, -11, -7, -11, -2, -9, 0, 15, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qtosg"]
+_data = {
+"RESET": SubResource("Animation_p1k62"),
+"snakes": SubResource("Animation_pm5se")
+}
+
+[node name="Snake" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 16
+floor_stop_on_slope = false
+floor_block_on_wall = false
+script = ExtResource("1_yd8ck")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -7.5)
+texture = ExtResource("1_bmyy1")
+region_enabled = true
+region_rect = Rect2(1, 1, 28, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_8mih8")
+
+[node name="RayCastF" type="RayCast2D" parent="."]
+position = Vector2(-11, -9)
+target_position = Vector2(-5, 0)
+collision_mask = 5
+
+[node name="RayCastD" type="RayCast2D" parent="."]
+position = Vector2(-16, 0)
+target_position = Vector2(0, 10)
+collision_mask = 5
+
+[node name="Killzone" parent="." instance=ExtResource("2_tfc60")]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Killzone"]
+polygon = PackedVector2Array(14, 0, 14, -2, 8, -5, 4, -5, 4, -4, 2, -4, 2, -5, 0, -6, -4, -6, -4, -11, -7, -15, -11, -15, -14, -11, -14, -8, -12, -8, -10, -10, -9, -8, -11, -5, -11, -2, -9, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_qtosg")
+}
+autoplay = "snakes"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

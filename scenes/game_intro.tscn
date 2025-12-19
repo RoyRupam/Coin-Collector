@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://dw1pbkx12rwvk"]
+
+[ext_resource type="VideoStream" path="res://assets/videos/LogoIntro 2.ogv" id="1_j8ukl"]
+[ext_resource type="Script" path="res://scripts/Intro.gd" id="2_awfua"]
+
+[node name="Game_Intro" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(387, 222)
+zoom = Vector2(0.6, 0.6)
+
+[node name="Intro" type="VideoStreamPlayer" parent="."]
+modulate = Color(1, 1, 1, 0.882353)
+offset_left = -573.0
+offset_top = -322.0
+offset_right = 1347.0
+offset_bottom = 766.0
+stream = ExtResource("1_j8ukl")
+volume_db = -2.0
+autoplay = true
+bus = &"Music"
+script = ExtResource("2_awfua")
+
+[connection signal="finished" from="Intro" to="Intro" method="_on_finished"]

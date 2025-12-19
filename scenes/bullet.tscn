@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://b721ioa24sdko"]
+
+[ext_resource type="Texture2D" uid="uid://sj36up0joxdg" path="res://assets/sprites/Test/Boom_Char.png" id="1_pjjyn"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="2_b3ucl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6f73"]
+atlas = ExtResource("1_pjjyn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e53ta"]
+atlas = ExtResource("1_pjjyn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d4v3x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6f73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e53ta")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wj8uh"]
+radius = 8.0
+
+[node name="Bullet" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_d4v3x")
+autoplay = "default"
+
+[node name="Killzone" parent="." instance=ExtResource("2_b3ucl")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("CircleShape2D_wj8uh")

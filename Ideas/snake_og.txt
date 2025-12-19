@@ -1,0 +1,36 @@
+extends CharacterBody2D
+
+const GRAVITY = 980
+@export var SPEED: float = 100.0
+@export var direction = 0
+
+@onready var ray_cast_right = $RayCastRight
+@onready var ray_cast_left = $RayCastLeft
+@onready var sprite = $Sprite2D
+@onready var shape = $Killzone/CollisionPolygon2D
+
+
+func _physics_process(delta):
+	if direction == -1:
+		face()
+	elif direction == 1:
+		sprite.flip_h = true
+		shape.scale.x = -1
+		face()
+	
+	position.x += direction * SPEED * delta
+	
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+		
+	move_and_slide()
+
+func face():
+	if !ray_cast_right.is_colliding() && is_on_floor():
+		direction = -1
+		sprite.flip_h = false
+		shape.scale.x = 1
+	if !ray_cast_left.is_colliding() && is_on_floor():
+		direction = 1
+		sprite.flip_h = true
+		shape.scale.x = -1

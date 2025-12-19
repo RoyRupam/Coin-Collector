@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://gm1x4283hork"]
+
+[ext_resource type="Texture2D" uid="uid://bif0irvuq6osc" path="res://assets/sprites/Test/Pixel Art_Castle_Level_2.png" id="1_j328r"]
+[ext_resource type="PackedScene" uid="uid://bg476wotajqt" path="res://scenes/killzone.tscn" id="2_6lsny"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u154p"]
+radius = 12.0416
+
+[node name="Spike_Ball" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_j328r")
+region_enabled = true
+region_rect = Rect2(34, 130, 28, 28)
+
+[node name="Killzone" parent="." instance=ExtResource("2_6lsny")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("CircleShape2D_u154p")

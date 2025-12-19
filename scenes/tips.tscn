@@ -1,0 +1,131 @@
+[gd_scene load_steps=10 format=3 uid="uid://0ov81mid1muo"]
+
+[ext_resource type="Script" path="res://scripts/transition.gd" id="1_0myv2"]
+[ext_resource type="Texture2D" uid="uid://c27ddini85fe8" path="res://assets/sprites/Test/Main_menu.png" id="1_8g6t6"]
+[ext_resource type="Texture2D" uid="uid://d3kvd5ujo3hkg" path="res://assets/themes/GUI.png" id="2_j80cs"]
+[ext_resource type="FontFile" uid="uid://dblyirbn4vhxf" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="3_i3xw1"]
+[ext_resource type="FontFile" uid="uid://ka17ohaasem2" path="res://assets/fonts/PixelOperator8.ttf" id="4_cxir3"]
+[ext_resource type="Texture2D" uid="uid://deno8rtl2lxn0" path="res://assets/themes/Buttons2.png" id="5_1gqdb"]
+[ext_resource type="PackedScene" uid="uid://b21et3fjs1h4t" path="res://scenes/fade_transition.tscn" id="7_7tuns"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sye40"]
+texture = ExtResource("5_1gqdb")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_woo11"]
+Button/styles/focus = SubResource("StyleBoxTexture_sye40")
+Button/styles/hover = SubResource("StyleBoxTexture_sye40")
+Button/styles/normal = SubResource("StyleBoxTexture_sye40")
+Button/styles/pressed = SubResource("StyleBoxTexture_sye40")
+
+[node name="Tips" type="Node2D"]
+script = ExtResource("1_0myv2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -36.1096)
+scale = Vector2(0.306, 0.362)
+texture = ExtResource("1_8g6t6")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -40)
+zoom = Vector2(2.5, 2.5)
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, -40)
+scale = Vector2(5, 7.5)
+texture = ExtResource("2_j80cs")
+region_enabled = true
+region_rect = Rect2(0, 96, 48, 32)
+
+[node name="Button" type="Button" parent="."]
+offset_left = -208.0
+offset_top = -152.0
+offset_right = -179.0
+offset_bottom = -123.0
+theme = SubResource("Theme_woo11")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -30.0
+offset_top = -154.0
+offset_right = 30.0
+offset_bottom = -128.0
+theme_override_fonts/font = ExtResource("3_i3xw1")
+theme_override_font_sizes/font_size = 16
+text = "Tips
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label1" type="Label" parent="."]
+offset_left = -89.0
+offset_top = -107.0
+offset_right = 88.0
+offset_bottom = -77.0
+theme_override_fonts/font = ExtResource("4_cxir3")
+theme_override_font_sizes/font_size = 8
+text = "1)There are hidden
+    platforms which leads
+    to secret one-ups
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -71.0
+offset_right = 89.0
+offset_bottom = -41.0
+theme_override_fonts/font = ExtResource("4_cxir3")
+theme_override_font_sizes/font_size = 8
+text = "2)Others are completely
+    hidden in plain sight
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label3" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -36.0
+offset_right = 89.0
+offset_bottom = -6.0
+theme_override_fonts/font = ExtResource("4_cxir3")
+theme_override_font_sizes/font_size = 8
+text = "3)And some are hidden
+    inside invisible walls
+    and paths
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Label4" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -1.0
+offset_right = 89.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("4_cxir3")
+theme_override_font_sizes/font_size = 8
+text = "4)Collect 40 COINS in each
+    level to open the door
+    to the next level
+"
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Transition_in" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition_in" instance=ExtResource("7_7tuns")]
+visible = false
+
+[node name="Transition_out" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition_out" instance=ExtResource("7_7tuns")]
+visible = false
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="animation_finished" from="Transition_in/Fade_transition/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Transition_out/Fade_transition/AnimationPlayer" to="." method="_on_animation2_player_animation_finished"]
+
+[editable path="Transition_in/Fade_transition"]
+[editable path="Transition_out/Fade_transition"]

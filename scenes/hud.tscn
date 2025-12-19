@@ -1,0 +1,268 @@
+[gd_scene load_steps=34 format=3 uid="uid://dgpocd0642yfp"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_s7gcn"]
+[ext_resource type="FontFile" uid="uid://dblyirbn4vhxf" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="1_tgtcd"]
+[ext_resource type="Texture2D" uid="uid://b5m5ehu0tx6su" path="res://assets/themes/Buttons.png" id="2_l5n7n"]
+[ext_resource type="Theme" uid="uid://c688tyop82xow" path="res://assets/themes/button_theme.tres" id="2_p4foo"]
+[ext_resource type="Texture2D" uid="uid://bb4rslvhjcxko" path="res://assets/sprites/gold_treasure_icons_16x16/4.png" id="4_4064t"]
+[ext_resource type="Texture2D" uid="uid://d2koiq6calodr" path="res://assets/sprites/Life.png" id="4_drwpt"]
+[ext_resource type="Texture2D" uid="uid://d3kvd5ujo3hkg" path="res://assets/themes/GUI.png" id="6_f8xa0"]
+[ext_resource type="Texture2D" uid="uid://deno8rtl2lxn0" path="res://assets/themes/Buttons2.png" id="8_2dxho"]
+[ext_resource type="PackedScene" uid="uid://b21et3fjs1h4t" path="res://scenes/fade_transition.tscn" id="9_3juh1"]
+[ext_resource type="AudioStream" uid="uid://6bx4oi6wlnur" path="res://assets/sounds/Play_Pause.mp3" id="10_cs7pe"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x2yx1"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(20, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m3u7v"]
+texture = ExtResource("2_l5n7n")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+region_rect = Rect2(20, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0l7pu"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(20, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dpblu"]
+texture = ExtResource("2_l5n7n")
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+region_rect = Rect2(20, 0, 18, 18)
+modulate_color = Color(1, 1, 1, 0.784314)
+
+[sub_resource type="Theme" id="Theme_n0jn6"]
+Button/styles/focus = SubResource("StyleBoxTexture_x2yx1")
+Button/styles/hover = SubResource("StyleBoxTexture_m3u7v")
+Button/styles/normal = SubResource("StyleBoxTexture_0l7pu")
+Button/styles/pressed = SubResource("StyleBoxTexture_dpblu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24gas"]
+texture = ExtResource("8_2dxho")
+region_rect = Rect2(20, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_whvbq"]
+Button/styles/focus = SubResource("StyleBoxTexture_24gas")
+Button/styles/hover = SubResource("StyleBoxTexture_24gas")
+Button/styles/normal = SubResource("StyleBoxTexture_24gas")
+Button/styles/pressed = SubResource("StyleBoxTexture_24gas")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cuvg2"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8gf8"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1indh"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_be2g6"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_clu4p"]
+Button/styles/focus = SubResource("StyleBoxTexture_cuvg2")
+Button/styles/hover = SubResource("StyleBoxTexture_u8gf8")
+Button/styles/normal = SubResource("StyleBoxTexture_1indh")
+Button/styles/pressed = SubResource("StyleBoxTexture_be2g6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jk068"]
+texture = ExtResource("8_2dxho")
+region_rect = Rect2(120, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_leb87"]
+Button/styles/focus = SubResource("StyleBoxTexture_jk068")
+Button/styles/hover = SubResource("StyleBoxTexture_jk068")
+Button/styles/normal = SubResource("StyleBoxTexture_jk068")
+Button/styles/pressed = SubResource("StyleBoxTexture_jk068")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0fiu4"]
+texture = ExtResource("8_2dxho")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_ssp8n"]
+Button/styles/focus = SubResource("StyleBoxTexture_0fiu4")
+Button/styles/hover = SubResource("StyleBoxTexture_0fiu4")
+Button/styles/normal = SubResource("StyleBoxTexture_0fiu4")
+Button/styles/pressed = SubResource("StyleBoxTexture_0fiu4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihraj"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kif3g"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5jbxd"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j5w5b"]
+texture = ExtResource("2_l5n7n")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_10gud"]
+Button/styles/focus = SubResource("StyleBoxTexture_ihraj")
+Button/styles/hover = SubResource("StyleBoxTexture_kif3g")
+Button/styles/normal = SubResource("StyleBoxTexture_5jbxd")
+Button/styles/pressed = SubResource("StyleBoxTexture_j5w5b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qs4gd"]
+texture = ExtResource("8_2dxho")
+region_rect = Rect2(60, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_yvn88"]
+Button/styles/focus = SubResource("StyleBoxTexture_qs4gd")
+Button/styles/hover = SubResource("StyleBoxTexture_qs4gd")
+Button/styles/normal = SubResource("StyleBoxTexture_qs4gd")
+Button/styles/pressed = SubResource("StyleBoxTexture_qs4gd")
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_s7gcn")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 30.0
+offset_top = 45.0
+offset_right = 73.0
+offset_bottom = 87.0
+theme = SubResource("Theme_n0jn6")
+
+[node name="CurrentLevel" type="Label" parent="."]
+offset_left = 107.0
+offset_top = 52.0
+offset_right = 209.0
+offset_bottom = 81.0
+theme = ExtResource("2_p4foo")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_tgtcd")
+theme_override_font_sizes/font_size = 24
+text = "Lvl 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lives" type="Label" parent="."]
+offset_left = 1039.0
+offset_top = 52.0
+offset_right = 1103.0
+offset_bottom = 81.0
+theme = ExtResource("2_p4foo")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_tgtcd")
+theme_override_font_sizes/font_size = 24
+text = "   0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Lives"]
+position = Vector2(5, 13.875)
+scale = Vector2(1.5, 1.59)
+texture = ExtResource("4_drwpt")
+region_enabled = true
+region_rect = Rect2(33, 4, 30, 25)
+
+[node name="Coins" type="Label" parent="."]
+offset_left = 1039.0
+offset_top = 106.0
+offset_right = 1103.0
+offset_bottom = 135.0
+theme = ExtResource("2_p4foo")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_tgtcd")
+theme_override_font_sizes/font_size = 24
+text = "   0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D2" type="Sprite2D" parent="Coins"]
+position = Vector2(3, 9)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_4064t")
+
+[node name="Fade" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(576, 320)
+scale = Vector2(58.1818, 38.4)
+texture = ExtResource("6_f8xa0")
+region_enabled = true
+region_rect = Rect2(98, 38, 22, 20)
+
+[node name="Button_BG" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(584, 321)
+scale = Vector2(8.71667, 8.71667)
+texture = ExtResource("6_f8xa0")
+region_enabled = true
+region_rect = Rect2(49, 97, 30, 30)
+
+[node name="Resume" type="Button" parent="Button_BG"]
+offset_left = -10.0956
+offset_top = -10.2103
+offset_right = -2.0956
+offset_bottom = -2.21032
+theme = SubResource("Theme_whvbq")
+
+[node name="Music_On" type="Button" parent="Button_BG"]
+offset_left = 1.83556
+offset_top = -10.2103
+offset_right = 9.83556
+offset_bottom = -2.21032
+theme = SubResource("Theme_clu4p")
+
+[node name="Music_Off" type="Button" parent="Button_BG"]
+offset_left = 1.83556
+offset_top = -10.2103
+offset_right = 9.83556
+offset_bottom = -2.21032
+theme = SubResource("Theme_leb87")
+
+[node name="Exit" type="Button" parent="Button_BG"]
+offset_left = -10.0956
+offset_top = 1.72084
+offset_right = -2.0956
+offset_bottom = 9.72084
+theme = SubResource("Theme_ssp8n")
+
+[node name="SFX_On" type="Button" parent="Button_BG"]
+offset_left = 1.83556
+offset_top = 1.72084
+offset_right = 9.83556
+offset_bottom = 9.72084
+theme = SubResource("Theme_10gud")
+
+[node name="SFX_Off" type="Button" parent="Button_BG"]
+offset_left = 1.83556
+offset_top = 1.72084
+offset_right = 9.83556
+offset_bottom = 9.72084
+theme = SubResource("Theme_yvn88")
+
+[node name="Transition" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition" instance=ExtResource("9_3juh1")]
+visible = false
+
+[node name="HUD_BG" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_cs7pe")
+volume_db = -8.0
+bus = &"SFX"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button_BG/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Button_BG/Music_On" to="." method="_on_music_on_pressed"]
+[connection signal="pressed" from="Button_BG/Music_Off" to="." method="_on_music_off_pressed"]
+[connection signal="pressed" from="Button_BG/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Button_BG/SFX_On" to="." method="_on_sfx_on_pressed"]
+[connection signal="pressed" from="Button_BG/SFX_Off" to="." method="_on_sfx_off_pressed"]
+[connection signal="animation_finished" from="Transition/Fade_transition/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+
+[editable path="Transition/Fade_transition"]

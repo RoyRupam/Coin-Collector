@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://de3mcm33cxew2"]
+
+[ext_resource type="Script" path="res://scripts/main_menu_bg_music.gd" id="1_qmuve"]
+[ext_resource type="AudioStream" uid="uid://dve8a5bu85oxb" path="res://assets/music/Main_menu_bg.mp3" id="1_sv4rb"]
+
+[node name="Main_Menu_BG_Music" type="Node"]
+script = ExtResource("1_qmuve")
+
+[node name="MM_BG_Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_sv4rb")
+autoplay = true
+bus = &"Music"

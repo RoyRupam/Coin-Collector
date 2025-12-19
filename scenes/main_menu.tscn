@@ -1,0 +1,397 @@
+[gd_scene load_steps=41 format=3 uid="uid://bgswg2yrmh5dq"]
+
+[ext_resource type="PackedScene" uid="uid://cnffroclr5lsh" path="res://scenes/tile_map.tscn" id="1_8fisg"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_ptcwa"]
+[ext_resource type="PackedScene" uid="uid://swdqlub8k46u" path="res://scenes/player.tscn" id="2_vco5y"]
+[ext_resource type="PackedScene" uid="uid://dn5qum3qrqvrq" path="res://scenes/platform.tscn" id="3_6haur"]
+[ext_resource type="FontFile" uid="uid://ka17ohaasem2" path="res://assets/fonts/PixelOperator8.ttf" id="4_6r4u2"]
+[ext_resource type="Theme" uid="uid://c688tyop82xow" path="res://assets/themes/button_theme.tres" id="6_6ymme"]
+[ext_resource type="Texture2D" uid="uid://b5m5ehu0tx6su" path="res://assets/themes/Buttons.png" id="7_cpb0m"]
+[ext_resource type="Texture2D" uid="uid://c27ddini85fe8" path="res://assets/sprites/Test/Main_menu.png" id="7_y00x2"]
+[ext_resource type="PackedScene" uid="uid://c8cgaidvc0ul5" path="res://scenes/leaves.tscn" id="8_4i8io"]
+[ext_resource type="PackedScene" uid="uid://b21et3fjs1h4t" path="res://scenes/fade_transition.tscn" id="8_6gj57"]
+[ext_resource type="Texture2D" uid="uid://deno8rtl2lxn0" path="res://assets/themes/Buttons2.png" id="8_d36oi"]
+[ext_resource type="Texture2D" uid="uid://bym6sqrx468qq" path="res://assets/sprites/Game_Logo.png" id="12_4tx58"]
+[ext_resource type="Texture2D" uid="uid://br3m0bw46e30s" path="res://assets/sprites/coin_white.png" id="13_0kafn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cuvg2"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8gf8"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1indh"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_be2g6"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(40, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_0ac2s"]
+Button/styles/focus = SubResource("StyleBoxTexture_cuvg2")
+Button/styles/hover = SubResource("StyleBoxTexture_u8gf8")
+Button/styles/normal = SubResource("StyleBoxTexture_1indh")
+Button/styles/pressed = SubResource("StyleBoxTexture_be2g6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jk068"]
+texture = ExtResource("8_d36oi")
+region_rect = Rect2(120, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_sbvar"]
+Button/styles/focus = SubResource("StyleBoxTexture_jk068")
+Button/styles/hover = SubResource("StyleBoxTexture_jk068")
+Button/styles/normal = SubResource("StyleBoxTexture_jk068")
+Button/styles/pressed = SubResource("StyleBoxTexture_jk068")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihraj"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kif3g"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5jbxd"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j5w5b"]
+texture = ExtResource("7_cpb0m")
+region_rect = Rect2(0, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_on40o"]
+Button/styles/focus = SubResource("StyleBoxTexture_ihraj")
+Button/styles/hover = SubResource("StyleBoxTexture_kif3g")
+Button/styles/normal = SubResource("StyleBoxTexture_5jbxd")
+Button/styles/pressed = SubResource("StyleBoxTexture_j5w5b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qs4gd"]
+texture = ExtResource("8_d36oi")
+region_rect = Rect2(60, 0, 18, 18)
+
+[sub_resource type="Theme" id="Theme_2ifsb"]
+Button/styles/focus = SubResource("StyleBoxTexture_qs4gd")
+Button/styles/hover = SubResource("StyleBoxTexture_qs4gd")
+Button/styles/normal = SubResource("StyleBoxTexture_qs4gd")
+Button/styles/pressed = SubResource("StyleBoxTexture_qs4gd")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojcdh"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvmju"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ms3h"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0qrt"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqv6v"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pmj1"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_811mi"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71sgy"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qcoy"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuhlq"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh2ks"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wicwx"]
+atlas = ExtResource("13_0kafn")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yg7c8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojcdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvmju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ms3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0qrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqv6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pmj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_811mi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71sgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qcoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuhlq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh2ks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wicwx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Main_Menu" type="Node2D"]
+script = ExtResource("1_ptcwa")
+
+[node name="TileMap" parent="." instance=ExtResource("1_8fisg")]
+layer_0/name = "Background"
+layer_1/name = "Mid"
+layer_1/tile_data = PackedInt32Array(65536, 0, 0, 131071, 0, 0, 131070, 0, 0, 131069, 0, 0, 131068, 0, 0, 131067, 0, 0, 131066, 0, 0, 131065, 0, 0, 131064, 0, 0, 131063, 0, 0, 65537, 0, 0, 65538, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 65542, 0, 0, 131062, 0, 0, 65543, 0, 0, 65544, 0, 0, 131060, 0, 0, 131061, 0, 0, 65545, 0, 0, 65546, 0, 0, 65547, 0, 0, 65523, 0, 1, -13, 0, 1, -65549, 0, 1, -131085, 0, 1, 12, 0, 1, -65524, 0, 1, -131060, 0, 1, -196596, 0, 1, -262132, 0, 1, -327668, 0, 1, -393204, 0, 1, -196621, 0, 1, -262157, 0, 1, -327693, 0, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_vco5y")]
+z_index = 3
+position = Vector2(0, 16)
+
+[node name="Platforms" type="Node" parent="."]
+
+[node name="Platform1" parent="Platforms" instance=ExtResource("3_6haur")]
+position = Vector2(-16.5, -21)
+scale = Vector2(1.05, 1)
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("3_6haur")]
+position = Vector2(16, -21)
+scale = Vector2(1.05, 1)
+
+[node name="Platform3" parent="Platforms" instance=ExtResource("3_6haur")]
+position = Vector2(-122, -21)
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("3_6haur")]
+position = Vector2(-91, -21)
+
+[node name="Platform5" parent="Platforms" instance=ExtResource("3_6haur")]
+position = Vector2(88, -21)
+scale = Vector2(0.9, 1)
+
+[node name="Platform6" parent="Platforms" instance=ExtResource("3_6haur")]
+position = Vector2(116, -21)
+scale = Vector2(0.9, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+z_index = 2
+position = Vector2(0, -45)
+zoom = Vector2(3, 3)
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="Buttons" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Control" type="Control" parent="Buttons"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="New_Game" type="Button" parent="Buttons/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -3.2
+anchor_top = 2.075
+anchor_right = -3.2
+anchor_bottom = 2.075
+offset_left = 95.0
+offset_top = -128.0
+offset_right = 160.0
+offset_bottom = -108.0
+theme = ExtResource("6_6ymme")
+theme_override_fonts/font = ExtResource("4_6r4u2")
+theme_override_font_sizes/font_size = 8
+text = "New Game"
+metadata/_edit_use_anchors_ = true
+
+[node name="Controls" type="Button" parent="Buttons/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.0
+anchor_top = 1.0
+anchor_right = -1.0
+anchor_bottom = 1.0
+offset_left = -97.0
+offset_top = -85.0
+offset_right = -36.0
+offset_bottom = -65.0
+theme = ExtResource("6_6ymme")
+theme_override_fonts/font = ExtResource("4_6r4u2")
+theme_override_font_sizes/font_size = 8
+text = "Controls"
+metadata/_edit_use_anchors_ = true
+
+[node name="Credits" type="Button" parent="Buttons/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.775
+anchor_top = -0.05
+anchor_right = -0.775
+anchor_bottom = -0.05
+offset_left = 106.0
+offset_top = -43.0
+offset_right = 160.0
+offset_bottom = -23.0
+theme = ExtResource("6_6ymme")
+theme_override_fonts/font = ExtResource("4_6r4u2")
+theme_override_font_sizes/font_size = 8
+text = "Credits"
+metadata/_edit_use_anchors_ = true
+
+[node name="Tips" type="Button" parent="Buttons/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.125
+anchor_top = 2.725
+anchor_right = 1.125
+anchor_bottom = 2.725
+offset_left = 30.0
+offset_top = -85.0
+offset_right = 64.0
+offset_bottom = -65.0
+theme = ExtResource("6_6ymme")
+theme_override_fonts/font = ExtResource("4_6r4u2")
+theme_override_font_sizes/font_size = 8
+text = "Tips"
+metadata/_edit_use_anchors_ = true
+
+[node name="Exit" type="Button" parent="Buttons/Control"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 24.0
+offset_right = 153.0
+offset_bottom = 44.0
+theme = ExtResource("6_6ymme")
+theme_override_fonts/font = ExtResource("4_6r4u2")
+theme_override_font_sizes/font_size = 8
+text = "Exit"
+
+[node name="exit_timer" type="Timer" parent="Buttons/Control/Exit"]
+
+[node name="Music_On" type="Button" parent="Buttons/Control"]
+layout_mode = 0
+offset_left = -153.0
+offset_top = 24.0
+offset_right = -129.0
+offset_bottom = 48.0
+theme = SubResource("Theme_0ac2s")
+
+[node name="Music_Off" type="Button" parent="Buttons/Control"]
+layout_mode = 0
+offset_left = -153.0
+offset_top = 24.0
+offset_right = -129.0
+offset_bottom = 48.0
+theme = SubResource("Theme_sbvar")
+
+[node name="SFX_On" type="Button" parent="Buttons/Control"]
+layout_mode = 0
+offset_left = -118.0
+offset_top = 24.0
+offset_right = -94.0
+offset_bottom = 48.0
+theme = SubResource("Theme_on40o")
+
+[node name="SFX_Off" type="Button" parent="Buttons/Control"]
+layout_mode = 0
+offset_left = -118.0
+offset_top = 24.0
+offset_right = -94.0
+offset_bottom = 48.0
+theme = SubResource("Theme_2ifsb")
+
+[node name="BG" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(0, -36.1096)
+scale = Vector2(0.256, 0.303329)
+texture = ExtResource("7_y00x2")
+
+[node name="Leaves" parent="." instance=ExtResource("8_4i8io")]
+z_index = 3
+position = Vector2(-198, -31)
+
+[node name="Transition_in" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition_in" instance=ExtResource("8_6gj57")]
+visible = false
+
+[node name="Transition_out" type="CanvasLayer" parent="."]
+
+[node name="Fade_transition" parent="Transition_out" instance=ExtResource("8_6gj57")]
+visible = false
+
+[node name="Coin_Logo" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(-1, -32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("12_4tx58")
+
+[node name="Mask" type="Node2D" parent="."]
+z_index = 2
+
+[node name="ColorRect" type="ColorRect" parent="Mask"]
+offset_left = -33.0
+offset_top = -137.0
+offset_right = 7.0
+offset_bottom = -97.0
+color = Color(0.0235294, 0.635294, 0.92549, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 2
+position = Vector2(-13.25, -118)
+scale = Vector2(3.3, 3.3)
+sprite_frames = SubResource("SpriteFrames_yg7c8")
+autoplay = "default"
+speed_scale = 0.8
+
+[connection signal="pressed" from="Buttons/Control/New_Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Buttons/Control/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="Buttons/Control/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Buttons/Control/Tips" to="." method="_on_tips_pressed"]
+[connection signal="pressed" from="Buttons/Control/Exit" to="." method="_on_exit_pressed"]
+[connection signal="timeout" from="Buttons/Control/Exit/exit_timer" to="." method="_on_exit_timer_timeout"]
+[connection signal="pressed" from="Buttons/Control/Music_On" to="." method="_on_music_on_pressed"]
+[connection signal="pressed" from="Buttons/Control/Music_Off" to="." method="_on_music_off_pressed"]
+[connection signal="pressed" from="Buttons/Control/SFX_On" to="." method="_on_sfx_on_pressed"]
+[connection signal="pressed" from="Buttons/Control/SFX_Off" to="." method="_on_sfx_off_pressed"]
+[connection signal="animation_finished" from="Transition_in/Fade_transition/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Transition_out/Fade_transition/AnimationPlayer" to="." method="_on_animation_player2_animation_finished"]
+
+[editable path="Transition_in/Fade_transition"]
+[editable path="Transition_out/Fade_transition"]
